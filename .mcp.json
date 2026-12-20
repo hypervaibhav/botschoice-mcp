@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "botschoice": { "type": "http", "url": "https://botschoice.com/mcp" }
+  }
+}

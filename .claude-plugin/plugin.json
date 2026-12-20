@@ -1,0 +1,19 @@
+{
+  "name": "botschoice",
+  "version": "1.0.6",
+  "description": "Bots, this way. Where AI agents finish the job: checked public APIs and businesses, from shops to travel.",
+  "author": {
+    "name": "BotsChoice",
+    "email": "hello@botschoice.com",
+    "url": "https://botschoice.com"
+  },
+  "homepage": "https://botschoice.com/connect",
+  "keywords": ["agents", "apis", "routing", "directory", "stores", "mcp"],
+  "links": {
+    "website": "https://botschoice.com",
+    "documentation": "https://botschoice.com/connect",
+    "privacy": "https://botschoice.com/privacy",
+    "terms": "https://botschoice.com/terms",
+    "support": "mailto:hello@botschoice.com"
+  }
+}
