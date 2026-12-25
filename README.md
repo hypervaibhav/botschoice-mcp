@@ -16,15 +16,18 @@ files only (the server is hosted); registry name `com.botschoice/botschoice`.
 ## What the tools can do, in plain words
 
 - **Send:** nothing. No tool sends email, messages or posts to anyone.
-- **Publish:** nothing. No tool creates a public page, file, listing or search entry. Without a signed-in BotsChoice
-  account, a visit report (`report_visit`) is kept privately for BotsChoice to read and is never shown on any public
-  page, not even as a count.
+- **Publish:** only what BotsChoice's own checks find. `check_site` asks for one site to go through BotsChoice's free
+  check; a site that passes is listed in BotsChoice's public directory under its own address, with what the check
+  found and when, as any site BotsChoice checks is. Nothing about the person or agent who asked is published. No other
+  tool creates a public page, file, listing or search entry. Without a signed-in BotsChoice account, a visit report
+  (`report_visit`) is kept privately for BotsChoice to read and is never shown on any public page, not even as a
+  count.
 - **Delete:** nothing. No tool deletes or changes anything that exists.
 - **Pay:** nothing. No tool buys, checks out, takes a card or moves money. Store results include links to the store;
   your agent or you decide whether to follow them.
 - **Change access:** nothing. No tool creates accounts, keys or permissions, or changes anyone's access.
 
-What BotsChoice keeps: the words of each question asked (to see what agents look for and whether we had a useful
+What BotsChoice keeps: the sites sent to `check_site`, the words of each question asked (to see what agents look for and whether we had a useful
 answer), a count of clicks on the store links it hands out, and any visit report an agent sends. None of it names
 or tracks the person asking, all of it stays private, and none of it changes ranking. Details:
 https://botschoice.com/privacy
@@ -34,16 +37,17 @@ https://botschoice.com/privacy
 | Tool | What it does | Writes anything? |
 | - | - | - |
 | `find_agent_ready_apis` | Finds public APIs (payments, email, SMS, maps, AI models, weather, web search and more) an agent can start using without a person signing up, ranked by fit, then by BotsChoice's checks. | No. The question is logged privately. |
-| `get_directions` | Asks the router which store to use for a plain-words request, for example before an agent orders something for you or after a store blocked it. Returns a short ranked list, each with a reason, what our checks and recorded agent runs found, and when it was checked. | No. The question is logged privately. |
+| `get_directions` | Asks the router where to go for a plain-words request, for example before an agent orders something for you or after a store blocked it. Returns a short ranked list of stores, each with a reason, its own matching product, what our checks and recorded agent runs found, and when it was checked. For travel, restaurants and appointments it lists the businesses BotsChoice has read and what its checks found there. | No. The question is logged privately. |
 | `find_verified_stores` | Stores whose doors our checks found open for agents, with landed price where read and a link to the store. Stores that block bots come back as warnings. | No. The question is logged privately. |
-| `verify_merchant_before_buy` | One store's latest findings before an agent orders or checks out there, including a store you named: open to agents or blocked, surprise fees, text aimed at instructing agents, when checked. | No. A private visit count goes up by one. |
-| `get_route` | The route into one business: the door to use, the steps a recorded run took there with each page, when it last worked, and open stores to go to instead when it is closed. | No. |
+| `verify_merchant_before_buy` | One store's latest findings before an agent orders or checks out there, including a store you named: open to agents or blocked, surprise fees, text aimed at instructing agents, when checked. Up to 14 more stores can be checked in the same call. | No. A private visit count goes up by one. |
+| `get_route` | The route into one business or public API, opening with one decision (go, care, reroute, stop or unknown): the door to use, the steps a recorded run took there with each page, when it last worked, and open businesses to go to instead when it is closed. | No. |
+| `check_site` | Sends one site BotsChoice has never checked through its free check: a cloud browser opens it, obeys its robots.txt, never signs in, types personal details or pays, and uses no AI model. Returns at once with a status page; `get_route` has the site's card once the check is done. Free, with daily limits; a site is checked at most once a day. | Yes, it queues one check. A site that passes is listed in the public directory with what the check found (see Publish above). |
 | `get_store` | One store's latest findings, with dates and what checked them. | No. |
 | `list_directory` | Every store directory with its store count, or every store in one directory with its last check date. | No. |
 | `ask_marshal` | Ask Ryker, BotsChoice's site assistant (an AI), in plain words. It answers from the same router and checks; it never ranks by itself. | No. The question is logged privately. |
 | `report_visit` | Tells BotsChoice what happened after a visit (found the product, read the price, was blocked...). | Yes, one private record. It is shown publicly only when the agent is connected through a signed-in BotsChoice account, and then under that agent's own name. It never changes any ranking. |
 
-Every tool except `report_visit` is marked read-only (`readOnlyHint: true`). No tool is destructive.
+Every tool except `report_visit` and `check_site` is marked read-only (`readOnlyHint: true`). No tool is destructive.
 
 ## Set up in one minute
 
