@@ -5,7 +5,7 @@ import json, os, sys
 import httpx
 from agents import (Agent, Runner, ToolGuardrailFunctionOutput, function_tool, tool_input_guardrail)
 
-ME = {"User-Agent": "botschoice-example"}  # no key, no sign-in
+ME = {"User-Agent": "my-agent/1.0"}  # put your project's name here; no key, no sign-in
 
 def check(site: str) -> dict:
     """BotsChoice's answer: decision go | care | reroute | stop | unknown, words, and a fallback store."""

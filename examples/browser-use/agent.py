@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 import httpx
 from browser_use import Agent, Browser, Tools
 
-ME = {"User-Agent": "botschoice-example"}  # no key, no sign-in
+ME = {"User-Agent": "my-agent/1.0"}  # put your project's name here; no key, no sign-in
 
 def check(store: str, product: str = "") -> dict:
     """BotsChoice's answer for a store: decision go | care | reroute | stop | unknown, and a fallback."""
