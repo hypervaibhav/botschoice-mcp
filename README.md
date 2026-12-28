@@ -60,10 +60,15 @@ Every tool except `report_visit` and `check_site` is marked read-only (`readOnly
 3. Check the proof. Every answer says when and by what each result was checked, and store results link the
    recorded agent run behind the verdict.
 
-## Example agent
+## Examples
 
-`examples/check-before-acting`: the smallest agent that asks BotsChoice before it acts. `check.py` needs no key;
-`agent.py` gives Claude these tools through the Messages API MCP connector.
+Runnable, no key or sign-in from us. Full list: [examples/](examples/).
+
+- [`examples/openai-agents`](examples/openai-agents/): OpenAI Agents SDK. A tool guardrail asks BotsChoice before a page opens.
+- [`examples/langgraph`](examples/langgraph/): LangGraph. A BotsChoice node sits between the model and the tools.
+- [`examples/browser-use`](examples/browser-use/): Browser Use. BotsChoice picks the store, then the browser is locked to it.
+- [`examples/check-before-acting`](examples/check-before-acting/): the smallest agent that asks BotsChoice before it acts.
+  `check.py` needs no key, and `agent.py` gives Claude these tools through the Messages API MCP connector.
 
 ## Links
 
