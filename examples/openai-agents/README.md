@@ -11,7 +11,7 @@ export OPENAI_API_KEY=...              # or any model the SDK supports: MODEL=..
 SHIP_TO=CA python agent.py "trail running shoes from hoka.com"
 ```
 
-`open_page` is a placeholder: put your own browser or fetch tool in it. Tested on 26 Dec 2026 with openai-agents 0.30.0 on Python 3.13, against the live
+`open_page` is a placeholder: put your own browser or fetch tool in it. Tested on 30 Dec 2026 with openai-agents 0.30.0 on Python 3.13, against the live
 site with a scripted stand-in model (no model was paid for). What the run did:
 
 ```text

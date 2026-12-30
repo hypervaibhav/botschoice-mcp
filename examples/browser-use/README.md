@@ -23,6 +23,8 @@ BotsChoice on zara.com: Stop: closed to agents from where we checked, and we kno
 -> do not open it
 ```
 
+BotsChoice's answers above were checked again on 30 Dec 2026 with the same versions: both unchanged.
+
 We checked the lock on 26 Dec: with the browser locked to softmoc.com, the agent's `goto_url("https://www.hoka.com/en/us/")` raised `PermissionError: blocked: www.hoka.com is not in allowed_domains`. Browser Use describes the lock as a guard for a well-behaved model, not a sandbox (its domains.py): page loads are refused, resources a page fetches are not.
 
 The agent is told to stop before the cart and never sign in or pay. `Browser()` with no arguments is a Browser
