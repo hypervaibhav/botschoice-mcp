@@ -70,6 +70,8 @@ Runnable, no key or sign-in from us. Full list: [examples/](examples/).
 - [`examples/check-before-acting`](examples/check-before-acting/): the smallest agent that asks BotsChoice before it acts.
   `check.py` needs no key, and `agent.py` gives Claude these tools through the Messages API MCP connector.
 
+The connector is free. If your agent relies on a set of sites, the Watchlist re-checks up to 50 of them every week: two weeks free, then $49 a month. https://botschoice.com/watchlist
+
 ## Links
 
 - Website: https://botschoice.com
