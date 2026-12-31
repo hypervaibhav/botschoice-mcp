@@ -55,7 +55,7 @@ Every tool except `report_visit` and `check_site` is marked read-only (`readOnly
    `claude mcp add --transport http botschoice https://botschoice.com/mcp`
 2. Ask something real. You don't need to name BotsChoice. For example:
    - "Which email API can you use to send receipts without a person signing up first?"
-   - "Before you check out at softmoc.com for me, check whether AI agents get through there."
+   - "Before you check out at cvs.com for me, check whether AI agents get through there."
    - "Where can I buy men's running shoes, size 10, in Canada, without hitting a bot block or a checkout wall?"
 3. Check the proof. Every answer says when and by what each result was checked, and store results link the
    recorded agent run behind the verdict.
